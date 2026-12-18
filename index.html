@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LION SENSI — SensiBot &amp; VIP FF</title>
+  <style>
+    :root {
+      --bg: #07070d;
+      --panel: #11111f;
+      --panel-2: #18182b;
+      --border: rgba(255, 255, 255, 0.14);
+      --gold: #f59e0b;
+      --gold-2: #fbbf24;
+      --red: #ef4444;
+      --purple: #a855f7;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --text: #f5f5fb;
+      --muted: #a6a6be;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+
+    html, body {
+      width: 100vw;
+      min-height: 100dvh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(168, 85, 247, 0.25), transparent 42%),
+        radial-gradient(circle at 85% 8%, rgba(56, 189, 248, 0.2), transparent 40%),
+        linear-gradient(180deg, #120d26 0%, var(--bg) 55%);
+      color: var(--text);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(8, 8, 15, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .lion-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--gold-2);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35), 0 0 24px rgba(168, 85, 247, 0.35);
+      background: #090912;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.7px;
+      background: linear-gradient(90deg, var(--cyan), var(--gold-2), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      white-space: nowrap;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--gold-2);
+      white-space: nowrap;
+    }
+
+    .badge.vip {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: rgba(34, 197, 94, 0.6);
+      color: #86efac;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(168, 85, 247, 0.32));
+      border-color: var(--gold-2);
+      color: #fff;
+    }
+
+    .view {
+      display: none;
+      width: 100%;
+      min-height: calc(100dvh - 96px);
+      padding: 16px 14px 48px;
+    }
+
+    .view.active { display: block; }
+
+    .hero-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      background: linear-gradient(120deg, rgba(168, 85, 247, 0.18), rgba(56, 189, 248, 0.12), rgba(245, 158, 11, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      margin-bottom: 14px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1 1 260px;
+    }
+
+    .hero-lion {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 2px solid var(--gold-2);
+      flex-shrink: 0;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    input[type="text"], input[type="search"], select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: #fff;
+      font-size: 13.5px;
+    }
+
+    .toolbar input { flex: 1 1 200px; }
+    .toolbar select { flex: 0 1 170px; }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+
+    .card, .device-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .device-card {
+      margin-bottom: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .device-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .device-name { font-size: 14.5px; font-weight: 800; color: var(--gold-2); }
+    .device-dpi { font-size: 11.5px; font-weight: 700; color: #7dd3fc; white-space: nowrap; }
+
+    .stats-mini {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .stats-mini div {
+      background: rgba(9, 9, 16, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 6px 7px;
+    }
+
+    .stats-mini span { display: block; color: var(--muted); font-size: 10px; }
+    .stats-mini strong { color: #fff; font-size: 12.5px; }
+
+    .btn {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 11px;
+      border: none;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sm { width: auto; padding: 8px 12px; font-size: 12px; }
+    .btn-gold { background: linear-gradient(90deg, var(--gold), var(--red)); color: #fff; }
+    .btn-ultra { background: linear-gradient(90deg, var(--purple), var(--gold-2)); color: #090910; }
+    .btn-vip { background: linear-gradient(90deg, var(--purple), var(--cyan)); color: #fff; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid var(--border); }
+
+    .section-title { font-size: 16px; font-weight: 800; color: var(--gold-2); margin-bottom: 4px; }
+    .desc { font-size: 12.5px; color: var(--muted); line-height: 1.45; margin-bottom: 12px; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .row-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 10px 0; }
+
+    .plan-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+    }
+
+    .plan-card.active {
+      border-color: var(--gold-2);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.2);
+    }
+
+    .plan-price { font-size: 22px; font-weight: 900; color: var(--gold-2); margin: 4px 0; }
+
+    .result-card {
+      display: none;
+      margin-top: 12px;
+      background: rgba(8, 8, 15, 0.92);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .result-card.show { display: block; }
+    .result-card.ultra { border-color: rgba(168, 85, 247, 0.8); }
+
+    .bot-bubble {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--panel-2);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bot-bubble img {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1.5px solid var(--gold-2);
+      flex-shrink: 0;
+    }
+
+    .crosshair-stage {
+      position: relative;
+      height: 190px;
+      border-radius: 14px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.16), #090912 72%);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .reticle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .reticle-btn {
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reticle-btn.active { border-color: var(--gold-2); }
+
+    .chat-log {
+      max-height: 150px;
+      overflow-y: auto;
+      background: #090912;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .status-msg { font-size: 12.5px; color: #fca5a5; margin-top: 8px; }
+    .status-msg.ok { color: #86efac; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      display: none;
+      pointer-events: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 80;
+    }
+
+    .modal-backdrop.is-open { display: flex; pointer-events: auto; }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .crop-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 10px auto;
+      background: #07070c;
+      border: 2px solid var(--gold-2);
+      overflow: hidden;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .crop-stage.circle { border-radius: 50%; }
+
+    .crop-stage img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      max-width: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .pix-box {
+      background: #090910;
+      border: 1px dashed rgba(251, 191, 36, 0.6);
+      border-radius: 12px;
+      padding: 11px;
+      font-family: monospace;
+      font-size: 11.5px;
+      color: var(--gold-2);
+      word-break: break-all;
+      margin: 10px 0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #141424;
+      color: #fff;
+      border: 1px solid var(--gold);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 95;
+    }
+
+    .toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-stack">
+      <img class="lion-avatar lion-slot" alt="Emblema LION SENSI" />
+      <div class="brand-row">
+        <div class="brand">LION SENSI</div>
+        <div class="badge" id="topBadge">FREE</div>
+      </div>
+    </div>
+    <nav class="nav-tabs" id="navTabs">
+      <button type="button" class="tab-btn active" data-view="sensis">Sensibilidades</button>
+      <button type="button" class="tab-btn" data-view="bot">LionBot</button>
+      <button type="button" class="tab-btn" data-view="miras">Miras Premium</button>
+      <button type="button" class="tab-btn" data-view="vip">VIP</button>
+      <button type="button" class="tab-btn" data-view="inspector">Inspector</button>
+    </nav>
+  </header>
+
+  <main class="view active" id="view-sensis">
+    <div class="hero-banner">
+      <div class="hero-left">
+        <img class="hero-lion lion-slot" alt="Leão coroado LION SENSI" />
+        <div>
+          <div class="section-title">LION SENSI — Calibração Free Fire</div>
+          <div class="desc" style="margin-bottom:0;">Sensibilidades prontas, motor determinístico no LionBot, Miras Premium e planos VIP.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-ghost btn-sm" id="openCropBtn">Trocar / Cortar foto</button>
+        <input type="file" id="photoFileInput" accept="image/*" hidden />
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <input type="search" id="searchInput" placeholder="Buscar aparelho (ex.: Poco, Redmi, Galaxy, iPhone)..." />
+      <select id="brandFilter">
+        <option value="all">Todas as marcas</option>
+        <option value="Xiaomi/Redmi">Xiaomi/Redmi</option>
+        <option value="Samsung">Samsung</option>
+        <option value="Motorola">Motorola</option>
+        <option value="Realme/POCO">Realme/POCO</option>
+        <option value="iPhone">iPhone</option>
+      </select>
+    </div>
+    <div class="grid-cards" id="devicesGrid"></div>
+  </main>
+
+  <section class="view" id="view-bot">
+    <div class="card">
+      <div class="bot-bubble">
+        <img class="lion-slot" alt="LionBot" />
+        <div>
+          <strong style="color:var(--gold-2);">LionBot:</strong>
+          <div class="desc" style="margin:4px 0 0;">Para gerar uma sense mais precisa, preciso saber as informações do dispositivo (modelo, DPI, tamanho do botão e modo de puxada). A leitura do navegador é apenas estimativa.</div>
+        </div>
+      </div>
+
+      <div class="row-3">
+        <div>
+          <label for="modelSelect" style="font-size:12px;color:var(--muted);">Modelo do celular</label>
+          <select id="modelSelect">
+            <option value="Redmi Note 13">Redmi Note 13</option>
+            <option value="POCO X6 Pro">POCO X6 Pro</option>
+            <option value="Galaxy A55">Galaxy A55</option>
+            <option value="Galaxy A15">Galaxy A15</option>
+            <option value="Moto G54">Moto G54</option>
+            <option value="iPhone 13">iPhone 13</option>
+            <option value="Outro (usar chat)">Outro (usar chat)</option>
+          </select>
+        </div>
+        <div>
+          <label for="dpiSelect" style="font-size:12px;color:var(--muted);">DPI atual</label>
+          <select id="dpiSelect">
+            <option value="460">460 DPI</option>
+            <option value="580">580 DPI</option>
+            <option value="600" selected>600 DPI</option>
+            <option value="640">640 DPI</option>
+            <option value="720">720 DPI</option>
+          </select>
+        </div>
+        <div>
+          <label for="botButtonSize" style="font-size:12px;color:var(--muted);">Botão de tiro</label>
+          <select id="botButtonSize">
+            <option value="42%">42% (Puxada curta)</option>
+            <option value="48%" selected>48% (Equilibrado)</option>
+            <option value="56%">56% (Capa rápido) [VIP]</option>
+          </select>
+        </div>
+        <div>
+          <label for="botPull" style="font-size:12px;color:var(--muted);">Modo de puxada</label>
+          <select id="botPull">
+            <option value="rapido">Rápido</option>
+            <option value="devagar">Devagar</option>
+            <option value="hibrido">Híbrido — Sense Única [VIP]</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-3">
+        <label style="font-size:12.5px;display:flex;align-items:center;gap:8px;">
+          <input type="checkbox" id="keepDpiVip" /> Manter mesma DPI do celular [VIP]
+        </label>
+        <label style="font-size:12.5px;display:flex;align-items:center;gap:8px;">
+          <input type="checkbox" id="calibrateDeviceVip" /> Calibrar por aparelho [VIP]
+        </label>
+      </div>
+
+      <div class="chat-log" id="chatLog"></div>
+      <div class="toolbar" style="margin-bottom:8px;">
+        <input type="text" id="chatInput" placeholder="Digite modelo e DPI fora da lista (ex.: Realme C67, 680 DPI)..." />
+        <button type="button" class="btn btn-ghost btn-sm" id="sendChatBtn">Enviar</button>
+      </div>
+
+      <div class="row-2">
+        <button type="button" class="btn btn-gold" id="genFreeBtn">Gerar Sensibilidade</button>
+        <button type="button" class="btn btn-ultra" id="genUltraBtn">👑 Gerar Ultra Sensibilidade</button>
+      </div>
+
+      <div class="result-card" id="resultCard">
+        <div class="device-head" style="margin-bottom:8px;">
+          <strong id="resultTitle" style="color:var(--gold-2);">SENSI GERADA</strong>
+          <span id="resultMeta" style="font-size:12px;color:#7dd3fc;">--</span>
+        </div>
+        <div class="stats-mini" id="resultStats"></div>
+        <div class="desc" id="resultNote" style="margin-top:8px;margin-bottom:8px;"></div>
+        <button type="button" class="btn btn-ghost" id="copyResultBtn">Copiar Sensibilidade</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="view" id="view-miras">
+    <div class="card">
+      <div class="section-title">Miras Premium [VIP]</div>
+      <div class="desc">Pré-visualização local de 6 retículas com ajuste de tamanho. Em navegadores não há alteração dentro do cliente do Free Fire.</div>
+      <div class="reticle-grid" id="reticleGrid">
+        <button type="button" class="reticle-btn active" data-reticle="0">Mira 01</button>
+        <button type="button" class="reticle-btn" data-reticle="1">Mira 02</button>
+        <button type="button" class="reticle-btn" data-reticle="2">Mira 03</button>
+        <button type="button" class="reticle-btn" data-reticle="3">Mira 04</button>
+        <button type="button" class="reticle-btn" data-reticle="4">Mira 05</button>
+        <button type="button" class="reticle-btn" data-reticle="5">Mira 06</button>
+      </div>
+      <div class="crosshair-stage">
+        <svg id="crosshairSvg" width="64" height="64" viewBox="0 0 100 100"></svg>
+      </div>
+      <label for="crosshairSize" style="font-size:12px;color:var(--muted);">Tamanho da mira: <strong id="crosshairSizeVal">64px</strong></label>
+      <input type="range" id="crosshairSize" min="24" max="110" value="64" style="width:100%;margin:8px 0 12px;" />
+      <label style="font-size:12.5px;display:flex;align-items:center;gap:8px;">
+        <input type="checkbox" id="persistCrosshair" checked /> Fixar mira salva localmente no app
+      </label>
+    </div>
+  </section>
+
+  <section class="view" id="view-vip">
+    <div class="card">
+      <div class="section-title">Planos VIP — LION SENSI</div>
+      <div class="desc">Escolha um plano para abrir o Pix ou ative com seu código de acesso.</div>
+      <div class="row-3">
+        <div class="plan-card active" data-plan="Semanal" data-price="R$ 4,99">
+          <strong>Semanal</strong>
+          <div class="plan-price">R$ 4,99</div>
+          <div class="desc" style="margin:0;">Acesso por 7 dias</div>
+        </div>
+        <div class="plan-card" data-plan="Mensal" data-price="R$ 10,99">
+          <strong>Mensal</strong>
+          <div class="plan-price">R$ 10,99</div>
+          <div class="desc" style="margin:0;">Mais popular • 30 dias</div>
+        </div>
+        <div class="plan-card" data-plan="Anual" data-price="R$ 80,99">
+          <strong>Anual</strong>
+          <div class="plan-price">R$ 80,99</div>
+          <div class="desc" style="margin:0;">Economia • 365 dias</div>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <button type="button" class="btn btn-gold" id="openPayBtn">Ir para pagamento</button>
+        <button type="button" class="btn btn-vip" id="activateVipBtn">Ativar com código</button>
+      </div>
+      <input type="text" id="vipCodeInput" placeholder="Digite seu código VIP" autocomplete="off" style="margin-top:10px;" />
+      <div class="status-msg" id="vipStatus">VIP bloqueado. Escolha um plano ou digite o código.</div>
+    </div>
+  </section>
+
+  <section class="view" id="view-inspector">
+    <div class="card">
+      <div class="section-title">Inspector — Exportar index.html</div>
+      <div class="desc">Baixe o <code>index.html</code> atual para enviar à raiz do repositório <code>Lion-sensi-ff</code> no GitHub Pages.</div>
+      <button type="button" class="btn btn-gold" id="downloadHtmlBtn">Baixar index.html</button>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" id="payModal">
+    <div class="modal">
+      <div class="section-title">Pagamento Pix — LION SENSI</div>
+      <div class="desc">Selecione o plano e copie a chave Pix.</div>
+      <div class="row-3" id="modalPlans">
+        <button type="button" class="btn btn-ghost modal-plan" data-plan="Semanal" data-price="R$ 4,99">Semanal<br>R$ 4,99</button>
+        <button type="button" class="btn btn-ghost modal-plan" data-plan="Mensal" data-price="R$ 10,99">Mensal<br>R$ 10,99</button>
+        <button type="button" class="btn btn-ghost modal-plan" data-plan="Anual" data-price="R$ 80,99">Anual<br>R$ 80,99</button>
+      </div>
+      <div class="pix-box" id="pixBox"></div>
+      <div class="row-2">
+        <button type="button" class="btn btn-ghost" id="copyPixBtn">Copiar Pix</button>
+        <button type="button" class="btn btn-gold" id="closePayBtn">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="cropModal">
+    <div class="modal">
+      <div class="section-title">Recortar foto do emblema</div>
+      <div class="desc">Arraste para posicionar, ajuste o zoom e escolha quadrado ou círculo.</div>
+      <div class="row-2" style="margin-top:0;margin-bottom:8px;">
+        <button type="button" class="btn btn-ghost btn-sm" id="pickPhotoBtn">Escolher imagem</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="toggleShapeBtn">Formato: Quadrado</button>
+      </div>
+      <div class="crop-stage" id="cropStage">
+        <img id="cropImg" alt="Prévia do recorte" />
+      </div>
+      <label for="cropZoom" style="font-size:12px;color:var(--muted);">Zoom: <strong id="cropZoomVal">1.0x</strong></label>
+      <input type="range" id="cropZoom" min="1" max="3" step="0.05" value="1" style="width:100%;margin:6px 0 12px;" />
+      <div class="row-2">
+        <button type="button" class="btn btn-ghost" id="resetPhotoBtn">Restaurar padrão</button>
+        <button type="button" class="btn btn-gold" id="saveCropBtn">Salvar recorte</button>
+      </div>
+      <button type="button" class="btn btn-ghost" style="margin-top:8px;" id="closeCropBtn">Cancelar</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Pronto!</div>
+
+  <script>
+    (function () {
+      const PIX_KEY = "COLOQUE-SUA-CHAVE-PIX-AQUI";
+      const VIP_CODE = "210217";
+      const STORAGE_KEY = "lion_sensi_state_v6";
+
+      const NEON_LION_SVG_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+          <defs>
+            <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#38bdf8"/>
+              <stop offset="50%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+          <rect width="160" height="160" rx="28" fill="#090913"/>
+          <polygon points="44,44 62,22 80,38 98,22 116,44" fill="#fbbf24" stroke="#f59e0b" stroke-width="3"/>
+          <circle cx="80" cy="92" r="44" fill="none" stroke="url(#neon)" stroke-width="6"/>
+          <circle cx="65" cy="86" r="6" fill="#38bdf8"/>
+          <circle cx="95" cy="86" r="6" fill="#38bdf8"/>
+          <polygon points="80,94 72,106 88,106" fill="#fbbf24"/>
+        </svg>`
+      );
+
+      const PHOTO_CHAIN = ["./7749_3.jpg", "./7749_2.jpg", "./7749.jpg", NEON_LION_SVG_URI];
+
+      const RETICLES = [
+        `<circle cx="50" cy="50" r="28" fill="none" stroke="#fbbf24" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="#ef4444"/><line x1="50" y1="6" x2="50" y2="26" stroke="#38bdf8" stroke-width="3"/><line x1="50" y1="74" x2="50" y2="94" stroke="#38bdf8" stroke-width="3"/><line x1="6" y1="50" x2="26" y2="50" stroke="#38bdf8" stroke-width="3"/><line x1="74" y1="50" x2="94" y2="50" stroke="#38bdf8" stroke-width="3"/>`,
+        `<circle cx="50" cy="50" r="18" fill="none" stroke="#38bdf8" stroke-width="3"/><circle cx="50" cy="50" r="4" fill="#fbbf24"/>`,
+        `<path d="M50 12 L50 38 M50 62 L50 88 M12 50 L38 50 M62 50 L88 50" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#fff"/>`,
+        `<rect x="24" y="24" width="52" height="52" rx="10" fill="none" stroke="#a855f7" stroke-width="3"/><circle cx="50" cy="50" r="5" fill="#22c55e"/>`,
+        `<circle cx="50" cy="50" r="34" fill="none" stroke="#22c55e" stroke-width="2.5" stroke-dasharray="8 6"/><circle cx="50" cy="50" r="4" fill="#fbbf24"/>`,
+        `<polygon points="50,18 82,82 18,82" fill="none" stroke="#fbbf24" stroke-width="3"/><circle cx="50" cy="60" r="5" fill="#ef4444"/>`
+      ];
+
+      const DEVICES = [
+        { name: "Redmi Note 13", brand: "Xiaomi/Redmi", dpi: 640, btn: "50%", geral: 192, red: 186, x2: 174, x4: 162, awm: 68 },
+        { name: "POCO X6 Pro", brand: "Realme/POCO", dpi: 580, btn: "46%", geral: 184, red: 178, x2: 165, x4: 152, awm: 60 },
+        { name: "Galaxy A55", brand: "Samsung", dpi: 600, btn: "48%", geral: 188, red: 180, x2: 168, x4: 155, awm: 62 },
+        { name: "Galaxy A15", brand: "Samsung", dpi: 660, btn: "54%", geral: 196, red: 190, x2: 178, x4: 166, awm: 74 },
+        { name: "Moto G54", brand: "Motorola", dpi: 620, btn: "49%", geral: 190, red: 182, x2: 170, x4: 158, awm: 65 },
+        { name: "iPhone 13", brand: "iPhone", dpi: 460, btn: "44%", geral: 176, red: 170, x2: 158, x4: 144, awm: 54 }
+      ];
+
+      let state = {
+        isVip: false,
+        plan: "Semanal",
+        price: "R$ 4,99",
+        customModel: "",
+        customDpi: 600,
+        reticle: 0,
+        crosshairSize: 64,
+        persistCrosshair: true,
+        customPhoto: ""
+      };
+      let lastCopy = "";
+
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        if (saved && typeof saved === "object") state = Object.assign(state, saved);
+      } catch (_) {}
+
+      function saveState() {
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (_) {}
+      }
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 1800);
+      }
+
+      function setImgWithChain(img, sources, idx) {
+        const i = idx || 0;
+        if (i >= sources.length) {
+          img.src = NEON_LION_SVG_URI;
+          return;
+        }
+        img.onerror = () => setImgWithChain(img, sources, i + 1);
+        img.src = sources[i];
+      }
+
+      function syncAvatars() {
+        const chain = state.customPhoto ? [state.customPhoto, ...PHOTO_CHAIN] : PHOTO_CHAIN;
+        document.querySelectorAll(".lion-slot").forEach((img) => setImgWithChain(img, chain, 0));
+      }
+
+      function appendChat(author, text) {
+        const log = document.getElementById("chatLog");
+        const row = document.createElement("div");
+        const strong = document.createElement("strong");
+        strong.textContent = author + ": ";
+        row.appendChild(strong);
+        row.appendChild(document.createTextNode(text));
+        log.appendChild(row);
+        log.scrollTop = log.scrollHeight;
+      }
+
+      function fnv1a(str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+
+      function switchView(view) {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+        document.querySelectorAll(".view").forEach((v) => v.classList.toggle("active", v.id === "view-" + view));
+      }
+
+      function syncPlanUI() {
+        document.querySelectorAll(".plan-card").forEach((c) => {
+          c.classList.toggle("active", c.dataset.price === state.price);
+        });
+        document.getElementById("pixBox").textContent =
+          `Plano ${state.plan} (${state.price}) — Chave Pix: ${PIX_KEY}`;
+        const badge = document.getElementById("topBadge");
+        if (state.isVip) {
+          badge.textContent = `VIP ${state.price}`;
+          badge.classList.add("vip");
+        } else {
+          badge.textContent = "FREE";
+          badge.classList.remove("vip");
+        }
+      }
+
+      function openPayModal() {
+        syncPlanUI();
+        document.getElementById("payModal").classList.add("is-open");
+      }
+
+      function closePayModal() {
+        document.getElementById("payModal").classList.remove("is-open");
+      }
+
+      function renderDevices() {
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        const brand = document.getElementById("brandFilter").value;
+        const list = DEVICES.filter((d) => {
+          const okB = brand === "all" || d.brand === brand;
+          const okQ = !q || d.name.toLowerCase().includes(q) || d.brand.toLowerCase().includes(q);
+          return okB && okQ;
+        });
+        document.getElementById("devicesGrid").innerHTML = list.map((d) => `
+          <article class="device-card">
+            <div class="device-head">
+              <div class="device-name">${d.name}</div>
+              <div class="device-dpi">DPI ${d.dpi}</div>
+            </div>
+            <div class="stats-mini">
+              <div><span>Geral</span><strong>${d.geral}</strong></div>
+              <div><span>Red Dot</span><strong>${d.red}</strong></div>
+              <div><span>Botão</span><strong>${d.btn}</strong></div>
+              <div><span>2x</span><strong>${d.x2}</strong></div>
+              <div><span>4x</span><strong>${d.x4}</strong></div>
+              <div><span>AWM</span><strong>${d.awm}</strong></div>
+            </div>
+            <button type="button" class="btn btn-ghost copy-dev-btn" data-name="${d.name}">Copiar Sensi</button>
+          </article>
+        `).join("");
+      }
+
+      function generateSensi(isUltra) {
+        const btnVal = document.getElementById("botButtonSize").value;
+        const pull = document.getElementById("botPull").value;
+        const keepDpi = document.getElementById("keepDpiVip").checked;
+        const calDev = document.getElementById("calibrateDeviceVip").checked;
+
+        if ((isUltra || btnVal.includes("56%") || pull === "hibrido" || keepDpi || calDev) && !state.isVip) {
+          switchView("vip");
+          openPayModal();
+          toast("Recurso VIP: escolha um plano ou ative com código");
+          return;
+        }
+
+        const model = state.customModel || document.getElementById("modelSelect").value;
+        const baseDpi = Number(document.getElementById("dpiSelect").value) || 600;
+        const seed = fnv1a(`${model}|${baseDpi}|${btnVal}|${pull}|${keepDpi}|${calDev}|${isUltra ? "U" : "F"}`);
+
+        let geral = 162 + (seed % 26);
+        let red = 156 + ((seed >> 3) % 26);
+        let x2 = 140 + ((seed >> 6) % 26);
+        let x4 = 128 + ((seed >> 9) % 26);
+        let awm = 46 + ((seed >> 12) % 28);
+        let outDpi = baseDpi;
+        let note = "Calibração determinística padrão (Free).";
+
+        if (!isUltra) {
+          geral = Math.max(120, geral - 10);
+          red = Math.max(115, red - 10);
+        } else {
+          outDpi = keepDpi ? baseDpi : Math.min(800, baseDpi + (calDev ? 28 : 14));
+          if (pull === "hibrido") {
+            geral = 194 + (seed % 7);
+            red = 186 + ((seed >> 4) % 10);
+            x2 = 122 + ((seed >> 5) % 14);
+            x4 = 104 + ((seed >> 7) % 16);
+            awm = 42 + ((seed >> 8) % 14);
+            note = "SENSE ÚNICA HÍBRIDA VIP: equilíbrio determinístico para puxada rápida e controle firme.";
+          } else {
+            geral = 190 + (seed % 11);
+            red = 184 + ((seed >> 3) % 15);
+            note = "ULTRA VIP determinístico: compensação por DPI, botão e aparelho.";
+          }
+        }
+
+        const card = document.getElementById("resultCard");
+        card.classList.toggle("ultra", isUltra);
+        card.classList.add("show");
+        document.getElementById("resultTitle").textContent = isUltra ? "👑 ULTRA SENSIBILIDADE VIP" : "SENSI FREE";
+        document.getElementById("resultMeta").textContent = `${model} • DPI ${outDpi} • ${btnVal}`;
+        document.getElementById("resultStats").innerHTML = `
+          <div><span>Geral</span><strong>${geral}</strong></div>
+          <div><span>Red Dot</span><strong>${red}</strong></div>
+          <div><span>Botão</span><strong>${btnVal}</strong></div>
+          <div><span>2x</span><strong>${x2}</strong></div>
+          <div><span>4x</span><strong>${x4}</strong></div>
+          <div><span>AWM</span><strong>${awm}</strong></div>
+        `;
+        document.getElementById("resultNote").textContent = note;
+        lastCopy = `${model} | Geral ${geral} | Red ${red} | 2x ${x2} | 4x ${x4} | AWM ${awm} | DPI ${outDpi} | Botão ${btnVal}`;
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        syncAvatars();
+        renderDevices();
+        syncPlanUI();
+        appendChat("LionBot", "Não achou seu modelo ou DPI? Escreva aqui (ex.: Realme C67, 680 DPI).");
+
+        const svg = document.getElementById("crosshairSvg");
+        const range = document.getElementById("crosshairSize");
+        const persist = document.getElementById("persistCrosshair");
+        if (state.persistCrosshair && state.crosshairSize) range.value = state.crosshairSize;
+        persist.checked = !!state.persistCrosshair;
+
+        const applyReticle = () => {
+          const idx = Number(state.reticle) || 0;
+          const sz = Number(range.value) || 64;
+          svg.innerHTML = RETICLES[idx] || RETICLES[0];
+          svg.setAttribute("width", sz);
+          svg.setAttribute("height", sz);
+          document.getElementById("crosshairSizeVal").textContent = sz + "px";
+          document.querySelectorAll(".reticle-btn").forEach((b) => b.classList.toggle("active", Number(b.dataset.reticle) === idx));
+          state.crosshairSize = sz;
+          if (state.persistCrosshair) saveState();
+        };
+        applyReticle();
+
+        document.getElementById("reticleGrid").addEventListener("click", (e) => {
+          const btn = e.target.closest(".reticle-btn");
+          if (!btn) return;
+          state.reticle = Number(btn.dataset.reticle);
+          if (state.persistCrosshair) saveState();
+          applyReticle();
+        });
+        range.addEventListener("input", applyReticle);
+        persist.addEventListener("change", () => {
+          state.persistCrosshair = persist.checked;
+          saveState();
+        });
+
+        let cropCircle = false, zoom = 1, panX = 0, panY = 0, drag = null;
+        const cropModal = document.getElementById("cropModal");
+        const cropStage = document.getElementById("cropStage");
+        const cropImg = document.getElementById("cropImg");
+        const cropZoom = document.getElementById("cropZoom");
+
+        const renderCropTransform = () => {
+          cropImg.style.transform = `translate(calc(-50% + ${panX}px), calc(-50% + ${panY}px)) scale(${zoom})`;
+          document.getElementById("cropZoomVal").textContent = zoom.toFixed(2) + "x";
+        };
+
+        document.getElementById("openCropBtn").addEventListener("click", () => {
+          zoom = 1; panX = 0; panY = 0; cropCircle = false;
+          cropStage.classList.remove("circle");
+          document.getElementById("toggleShapeBtn").textContent = "Formato: Quadrado";
+          cropZoom.value = "1";
+          setImgWithChain(cropImg, state.customPhoto ? [state.customPhoto, ...PHOTO_CHAIN] : PHOTO_CHAIN, 0);
+          renderCropTransform();
+          cropModal.classList.add("is-open");
+        });
+
+        document.getElementById("closeCropBtn").addEventListener("click", () => cropModal.classList.remove("is-open"));
+        document.getElementById("pickPhotoBtn").addEventListener("click", () => document.getElementById("photoFileInput").click());
+        document.getElementById("photoFileInput").addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            cropImg.src = String(reader.result || "");
+            zoom = 1; panX = 0; panY = 0; cropZoom.value = "1";
+            renderCropTransform();
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById("toggleShapeBtn").addEventListener("click", () => {
+          cropCircle = !cropCircle;
+          cropStage.classList.toggle("circle", cropCircle);
+          document.getElementById("toggleShapeBtn").textContent = cropCircle ? "Formato: Círculo" : "Formato: Quadrado";
+        });
+
+        cropZoom.addEventListener("input", () => { zoom = Number(cropZoom.value) || 1; renderCropTransform(); });
+        cropStage.addEventListener("pointerdown", (e) => { drag = { x: e.clientX - panX, y: e.clientY - panY }; cropStage.setPointerCapture(e.pointerId); });
+        cropStage.addEventListener("pointermove", (e) => { if (!drag) return; panX = e.clientX - drag.x; panY = e.clientY - drag.y; renderCropTransform(); });
+        cropStage.addEventListener("pointerup", () => { drag = null; });
+
+        document.getElementById("resetPhotoBtn").addEventListener("click", () => {
+          state.customPhoto = "";
+          saveState();
+          syncAvatars();
+          cropModal.classList.remove("is-open");
+          toast("Foto restaurada");
+        });
+
+        document.getElementById("saveCropBtn").addEventListener("click", () => {
+          const canvas = document.createElement("canvas");
+          canvas.width = 240; canvas.height = 240;
+          const ctx = canvas.getContext("2d");
+          if (cropCircle) { ctx.beginPath(); ctx.arc(120, 120, 120, 0, Math.PI * 2); ctx.clip(); }
+          const natW = cropImg.naturalWidth || 240;
+          const natH = cropImg.naturalHeight || 240;
+          const scale = Math.max(240 / natW, 240 / natH) * zoom;
+          const drawW = natW * scale, drawH = natH * scale;
+          ctx.drawImage(cropImg, 120 + panX - drawW / 2, 120 + panY - drawH / 2, drawW, drawH);
+          state.customPhoto = canvas.toDataURL("image/jpeg", 0.88);
+          saveState();
+          syncAvatars();
+          cropModal.classList.remove("is-open");
+          toast("Recorte salvo!");
+        });
+
+        document.getElementById("navTabs").addEventListener("click", (e) => {
+          const btn = e.target.closest(".tab-btn");
+          if (btn) switchView(btn.dataset.view);
+        });
+
+        document.getElementById("searchInput").addEventListener("input", renderDevices);
+        document.getElementById("brandFilter").addEventListener("change", renderDevices);
+
+        document.getElementById("devicesGrid").addEventListener("click", (e) => {
+          const btn = e.target.closest(".copy-dev-btn");
+          if (!btn) return;
+          const d = DEVICES.find((x) => x.name === btn.dataset.name);
+          if (!d) return;
+          const txt = `${d.name} — Geral ${d.geral}, Red ${d.red}, 2x ${d.x2}, 4x ${d.x4}, AWM ${d.awm}, DPI ${d.dpi}, Botão ${d.btn}`;
+          navigator.clipboard?.writeText(txt).catch(() => {});
+          toast(`Copiado: ${d.name}`);
+        });
+
+        document.getElementById("sendChatBtn").addEventListener("click", () => {
+          const inp = document.getElementById("chatInput");
+          const text = inp.value.trim();
+          if (!text) return;
+          appendChat("Você", text);
+          const dpiMatch = text.match(/(\d{3,4})\s*dpi/i);
+          if (dpiMatch) {
+            state.customDpi = Number(dpiMatch[1]);
+            const sel = document.getElementById("dpiSelect");
+            if (![...sel.options].some((o) => o.value === String(state.customDpi))) {
+              const opt = document.createElement("option");
+              opt.value = String(state.customDpi);
+              opt.textContent = `${state.customDpi} DPI (Chat)`;
+              sel.appendChild(opt);
+            }
+            sel.value = String(state.customDpi);
+          }
+          state.customModel = text.replace(/\d{3,4}\s*dpi/i, "").replace(/[,;-]+$/g, "").trim() || text;
+          saveState();
+          appendChat("LionBot", `Registrado ${state.customModel} (${state.customDpi} DPI).`);
+          inp.value = "";
+        });
+
+        document.getElementById("genFreeBtn").addEventListener("click", () => generateSensi(false));
+        document.getElementById("genUltraBtn").addEventListener("click", () => generateSensi(true));
+        document.getElementById("copyResultBtn").addEventListener("click", () => {
+          if (!lastCopy) return;
+          navigator.clipboard?.writeText(lastCopy).catch(() => {});
+          toast("Sensibilidade copiada!");
+        });
+
+        document.querySelectorAll(".plan-card").forEach((card) => {
+          card.addEventListener("click", () => {
+            state.plan = card.dataset.plan;
+            state.price = card.dataset.price;
+            saveState();
+            syncPlanUI();
+            toast(`${state.plan} (${state.price}) selecionado`);
+          });
+        });
+
+        document.querySelectorAll(".modal-plan").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.plan = btn.dataset.plan;
+            state.price = btn.dataset.price;
+            saveState();
+            syncPlanUI();
+            toast(`Plano ${state.plan} — ${state.price}`);
+          });
+        });
+
+        document.getElementById("openPayBtn").addEventListener("click", openPayModal);
+        document.getElementById("closePayBtn").addEventListener("click", closePayModal);
+        document.getElementById("payModal").addEventListener("click", (e) => {
+          if (e.target.id === "payModal") closePayModal();
+        });
+
+        document.getElementById("copyPixBtn").addEventListener("click", () => {
+          navigator.clipboard?.writeText(PIX_KEY).catch(() => {});
+          toast("Chave Pix copiada!");
+        });
+
+        document.getElementById("activateVipBtn").addEventListener("click", () => {
+          const code = document.getElementById("vipCodeInput").value.trim();
+          const status = document.getElementById("vipStatus");
+          if (code === VIP_CODE) {
+            state.isVip = true;
+            saveState();
+            syncPlanUI();
+            status.className = "status-msg ok";
+            status.textContent = `VIP ativado (${state.plan} — ${state.price}).`;
+            toast("VIP ativado!");
+          } else {
+            status.className = "status-msg";
+            status.textContent = "Código inválido.";
+            toast("Código inválido");
+          }
+        });
+
+        document.getElementById("downloadHtmlBtn").addEventListener("click", () => {
+          const blob = new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "index.html";
+          a.click();
+          URL.revokeObjectURL(url);
+          toast("index.html baixado!");
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
